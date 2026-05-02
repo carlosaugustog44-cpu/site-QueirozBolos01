@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Queiroz Bolos — Confeitaria Artesanal</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* ===================== RESET & VARIÁVEIS ===================== */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --red:         #c0392b;
+      --red-dark:    #96281b;
+      --red-light:   #e74c3c;
+      --red-pale:    #fdf0ef;
+      --white:       #ffffff;
+      --gray-50:     #f9f9f9;
+      --gray-100:    #f0f0f0;
+      --gray-300:    #cccccc;
+      --gray-500:    #888888;
+      --gray-700:    #444444;
+      --gray-900:    #111111;
+      --shadow:      0 4px 20px rgba(192,57,43,0.12);
+      --shadow-hov:  0 8px 32px rgba(192,57,43,0.22);
+      --radius:      14px;
+      --font:        'Poppins', sans-serif;
+    }
+
+    body {
+      font-family: var(--font);
+      background: var(--gray-50);
+      color: var(--gray-900);
+      min-height: 100vh;
+    }
+
+    /* ===================== BOTÕES ===================== */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 12px 24px; border-radius: 50px; font-family: var(--font);
+      font-weight: 600; font-size: 0.95rem; cursor: pointer; border: none;
+      transition: all 0.22s cubic-bezier(.34,1.56,.64,1);
+      letter-spacing: 0.02em; text-decoration: none;
+    }
+    .btn:hover  { transform: translateY(-2px) scale(1.03); box-shadow: var(--shadow-hov); }
+    .btn:active { transform: scale(0.96); }
+
+    .btn-primary { background: var(--red); color: #fff; box-shadow: 0 4px 14px rgba(192,57,43,.35); }
+    .btn-primary:hover { background: var(--red-light); }
+    .btn-outline  { background: transparent; color: var(--red); border: 2px solid var(--red); }
+    .btn-outline:hover { background: var(--red-pale); }
+    .btn-ghost    { background: var(--gray-100); color: var(--gray-700); }
+    .btn-ghost:hover { background: var(--gray-300); box-shadow: none; }
+    .btn-danger   { background: var(--red); color: #fff; }
+    .btn-danger:hover { background: var(--red-dark); }
+    .btn-sm  { padding: 7px 16px; font-size: 0.82rem; }
+    .btn-lg  { padding: 15px 32px; font-size: 1.05rem; }
+    .btn-full { width: 100%; }
+
+    /* ===================== INPUTS ===================== */
+    .inp {
+      width: 100%; padding: 12px 16px;
+      border: 2px solid var(--gray-300); border-radius: 10px;
+      font-family: var(--font); font-size: 0.95rem;
+      transition: border-color .2s, box-shadow .2s; outline: none; background: #fff;
+    }
+    .inp:focus { border-color: var(--red); box-shadow: 0 0 0 3px rgba(192,57,43,.1); }
+    label { display: block; font-weight: 600; font-size: 0.85rem; color: var(--gray-700); margin-bottom: 6px; }
+    .form-group { display: flex; flex-direction: column; margin-bottom: 14px; }
+
+    /* ===================== CARDS ===================== */
+    .card {
+      background: #fff; border-radius: var(--radius);
+      box-shadow: var(--shadow); overflow: hidden;
+      transition: transform .22s, box-shadow .22s;
+    }
+    .card:hover { transform: translateY(-4px); box-shadow: var(--shadow-hov); }
+
+    /* ===================== NAVBAR ===================== */
+    .navbar {
+      background: var(--red); color: #fff; padding: 0 24px;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 68px; position: sticky; top: 0; z-index: 100;
+      box-shadow: 0 3px 18px rgba(192,57,43,.35);
+    }
+    .nav-logo { font-size: 1.35rem; font-weight: 800; }
+    .nav-logo small { display: block; color: #ffd6d1; font-weight: 400; font-size: 0.72rem; letter-spacing: .5px; }
+    .nav-right { display: flex; align-items: center; gap: 10px; }
+
+    .cart-btn {
+      position: relative; background: #fff; color: var(--red);
+      border-radius: 50px; padding: 8px 16px; font-weight: 700; font-size: .9rem;
+      cursor: pointer; display: flex; align-items: center; gap: 6px; border: none;
+      font-family: var(--font); transition: all .22s cubic-bezier(.34,1.56,.64,1);
+    }
+    .cart-btn:hover { transform: scale(1.07); background: #ffd6d1; }
+    .cart-count {
+      background: var(--red-dark); color: #fff; border-radius: 50%;
+      width: 20px; height: 20px; display: flex; align-items: center;
+      justify-content: center; font-size: .72rem; font-weight: 800;
+    }
+    .admin-nav-btn {
+      background: rgba(255,255,255,.18); color: #fff;
+      border: 1.5px solid rgba(255,255,255,.4); border-radius: 8px;
+      padding: 7px 14px; cursor: pointer; font-size: .82rem; font-weight: 600;
+      font-family: var(--font); transition: all .2s;
+    }
+    .admin-nav-btn:hover { background: rgba(255,255,255,.3); }
+
+    /* ===================== HERO ===================== */
+    .hero {
+      background: linear-gradient(135deg, var(--red) 0%, #8b0000 100%);
+      color: #fff; text-align: center; padding: 56px 24px 48px;
+      position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: ''; position: absolute; top: -60px; right: -60px;
+      width: 260px; height: 260px; background: rgba(255,255,255,.06); border-radius: 50%;
+    }
+    .hero::after {
+      content: ''; position: absolute; bottom: -80px; left: -40px;
+      width: 200px; height: 200px; background: rgba(255,255,255,.05); border-radius: 50%;
+    }
+    .hero h1 { font-size: clamp(1.8rem,5vw,2.8rem); font-weight: 800; margin-bottom: 10px; position: relative; z-index:1; }
+    .hero p   { font-size: 1.05rem; opacity: .88; position: relative; z-index:1; }
+    .hours-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(255,255,255,.2); border: 1.5px solid rgba(255,255,255,.35);
+      border-radius: 50px; padding: 8px 18px; margin-top: 18px;
+      font-size: .88rem; font-weight: 500; position: relative; z-index:1;
+    }
+    .hours-dot {
+      width: 8px; height: 8px; background: #4ade80; border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.6;transform:scale(1.3)} }
+
+    /* ===================== GRID DE BOLOS ===================== */
+    .cakes-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(270px,1fr));
+      gap: 24px; padding: 40px 24px; max-width: 1200px; margin: 0 auto;
+    }
+    .cake-img { width:100%; height:210px; object-fit:cover; display:block; transition: transform .4s; }
+    .card:hover .cake-img { transform: scale(1.05); }
+    .cake-body { padding: 18px; }
+    .cake-name { font-size: 1.05rem; font-weight: 700; margin-bottom: 4px; }
+    .cake-desc { font-size: .83rem; color: var(--gray-500); margin-bottom: 12px; }
+    .cake-footer { display:flex; align-items:center; justify-content:space-between; }
+    .cake-price { font-size: 1.2rem; font-weight: 800; color: var(--red); }
+    .qty-wrap { display:flex; align-items:center; gap:8px; }
+    .qty-btn {
+      width:30px; height:30px; border-radius:50%; border:2px solid var(--red);
+      background:transparent; color:var(--red); font-size:1.1rem; font-weight:700;
+      cursor:pointer; display:flex; align-items:center; justify-content:center;
+      transition:all .18s; font-family:var(--font);
+    }
+    .qty-btn:hover { background:var(--red); color:#fff; transform:scale(1.15); }
+    .qty-val { font-weight:700; font-size:.95rem; min-width:20px; text-align:center; }
+    .add-btn { margin-top:14px; }
+
+    .empty { text-align:center; padding:80px 24px; color:var(--gray-500); }
+    .empty .ico { font-size:3.5rem; margin-bottom:16px; }
+    .empty h3  { font-size:1.2rem; font-weight:700; color:var(--gray-700); }
+
+    /* ===================== MODAL / OVERLAY ===================== */
+    .overlay {
+      position:fixed; inset:0; background:rgba(0,0,0,.5); z-index:200;
+      display:flex; align-items:flex-end; justify-content:center;
+      animation: fadeIn .2s;
+    }
+    @keyframes fadeIn { from{opacity:0} to{opacity:1} }
+    .modal {
+      background:#fff; border-radius:24px 24px 0 0; width:100%; max-width:600px;
+      max-height:92vh; overflow-y:auto; padding:28px 24px 36px;
+      animation: slideUp .28s cubic-bezier(.34,1.4,.64,1);
+    }
+    @media(min-width:640px){
+      .overlay { align-items:center; }
+      .modal { border-radius:24px; margin:0 16px; }
+    }
+    @keyframes slideUp { from{transform:translateY(60px);opacity:0} to{transform:translateY(0);opacity:1} }
+    .modal-title { font-size:1.3rem; font-weight:800; margin-bottom:20px; }
+
+    /* ===================== CARRINHO ===================== */
+    .cart-item { display:flex; align-items:center; gap:14px; padding:14px 0; border-bottom:1px solid var(--gray-100); }
+    .ci-img { width:62px; height:62px; object-fit:cover; border-radius:10px; flex-shrink:0; }
+    .ci-info { flex:1; }
+    .ci-name  { font-weight:700; font-size:.95rem; }
+    .ci-price { font-size:.85rem; color:var(--red); font-weight:600; margin-top:2px; }
+    .ci-rm { color:var(--gray-500); cursor:pointer; font-size:1.2rem; background:none; border:none; padding:4px; transition:color .18s; }
+    .ci-rm:hover { color:var(--red); }
+    .cart-total { display:flex; justify-content:space-between; align-items:center; padding:18px 0; font-weight:800; font-size:1.1rem; }
+    .cart-total span:last-child { color:var(--red); font-size:1.25rem; }
+
+    /* ===================== CHECKOUT ===================== */
+    .payment-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:10px; }
+    @media(min-width:400px){ .payment-grid { grid-template-columns:repeat(4,1fr); } }
+    .pay-opt {
+      border:2px solid var(--gray-300); border-radius:10px; padding:10px 8px;
+      text-align:center; cursor:pointer; font-size:.8rem; font-weight:600;
+      font-family:var(--font); background:#fff; transition:all .18s; color:var(--gray-700);
+    }
+    .pay-opt:hover  { border-color:var(--red); color:var(--red); }
+    .pay-opt.sel    { border-color:var(--red); background:var(--red-pale); color:var(--red); }
+    .pay-ico { font-size:1.4rem; display:block; margin-bottom:4px; }
+
+    .summary-box {
+      background:var(--red-pale); border-radius:12px; padding:14px 16px; margin-bottom:20px;
+    }
+    .summary-box .stt { font-weight:700; font-size:.88rem; color:var(--red); margin-bottom:8px; }
+    .summary-row { display:flex; justify-content:space-between; font-size:.85rem; margin-bottom:4px; }
+    .summary-total {
+      border-top:1.5px solid rgba(192,57,43,.2); margin-top:8px; padding-top:8px;
+      display:flex; justify-content:space-between; font-weight:800; color:var(--red);
+    }
+
+    /* ===================== SUCESSO ===================== */
+    .success { text-align:center; padding:40px 20px; }
+    .success .s-ico { font-size:4rem; margin-bottom:16px; animation:bounceIn .5s; }
+    @keyframes bounceIn { 0%{transform:scale(0)} 60%{transform:scale(1.2)} 100%{transform:scale(1)} }
+    .success h2 { font-size:1.5rem; font-weight:800; margin-bottom:8px; }
+    .success p  { color:var(--gray-500); margin-bottom:28px; }
+
+    /* ===================== LOGIN ADMIN ===================== */
+    .login-screen {
+      min-height:100vh; display:flex; align-items:center; justify-content:center;
+      background:linear-gradient(135deg,var(--red) 0%,#8b0000 100%); padding:24px;
+    }
+    .login-card {
+      background:#fff; border-radius:20px; padding:40px 32px;
+      width:100%; max-width:380px; box-shadow:0 20px 60px rgba(0,0,0,.25);
+      text-align:center; animation:slideUp .35s cubic-bezier(.34,1.4,.64,1);
+    }
+    .login-logo { font-size:1.6rem; font-weight:800; color:var(--red); margin-bottom:6px; }
+    .login-sub  { color:var(--gray-500); font-size:.88rem; margin-bottom:28px; }
+    .login-err  {
+      background:#fdf0ef; border:1.5px solid var(--red); color:var(--red);
+      border-radius:8px; padding:10px 14px; font-size:.85rem; font-weight:600; margin-bottom:14px;
+    }
+
+    /* ===================== PAINEL ADMIN ===================== */
+    .admin-wrap { min-height:100vh; background:var(--gray-50); }
+    .admin-hdr {
+      background:var(--red); color:#fff; padding:0 24px; height:64px;
+      display:flex; align-items:center; justify-content:space-between;
+      position:sticky; top:0; z-index:100; box-shadow:0 3px 16px rgba(192,57,43,.35);
+    }
+    .admin-hdr h1 { font-size:1.2rem; font-weight:800; }
+    .admin-tabs { display:flex; gap:8px; padding:20px 24px 0; max-width:1100px; margin:0 auto; overflow-x:auto; }
+    .tab {
+      padding:9px 20px; border-radius:50px; font-family:var(--font); font-size:.87rem;
+      font-weight:600; cursor:pointer; border:none; transition:all .2s; white-space:nowrap;
+    }
+    .tab.active { background:var(--red); color:#fff; box-shadow:0 3px 12px rgba(192,57,43,.3); }
+    .tab:not(.active) { background:#fff; color:var(--gray-700); }
+    .tab:not(.active):hover { background:var(--red-pale); color:var(--red); }
+    .admin-body { max-width:1100px; margin:24px auto; padding:0 24px 48px; }
+    .sec-title { font-size:1.15rem; font-weight:800; margin-bottom:20px; }
+
+    .form-box { background:#fff; border-radius:var(--radius); padding:24px; box-shadow:var(--shadow); margin-bottom:28px; }
+    .form-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+    @media(max-width:540px){ .form-grid { grid-template-columns:1fr; } }
+    .span2 { grid-column:1/-1; }
+
+    .img-prev { width:100%; height:140px; object-fit:cover; border-radius:10px; margin-top:8px; }
+    .no-prev  { height:140px; background:var(--gray-100); border-radius:10px; margin-top:8px; display:flex; align-items:center; justify-content:center; color:var(--gray-500); font-size:.85rem; }
+
+    .cakes-list { display:flex; flex-direction:column; gap:14px; }
+    .a-card  { background:#fff; border-radius:var(--radius); box-shadow:var(--shadow); overflow:hidden; }
+    .a-inner { display:flex; }
+    .a-img   { width:110px; height:90px; object-fit:cover; flex-shrink:0; }
+    .a-body  { flex:1; padding:14px 16px; display:flex; flex-direction:column; justify-content:space-between; }
+    .a-top   { display:flex; justify-content:space-between; align-items:flex-start; }
+    .a-name  { font-weight:700; font-size:.98rem; }
+    .a-price { color:var(--red); font-weight:800; font-size:.98rem; }
+    .a-acts  { display:flex; gap:8px; align-items:center; margin-top:10px; flex-wrap:wrap; }
+
+    .toggle-wrap { display:flex; align-items:center; gap:6px; font-size:.8rem; font-weight:600; }
+    .toggle {
+      width:40px; height:22px; background:var(--gray-300); border-radius:50px;
+      position:relative; cursor:pointer; transition:background .25s; flex-shrink:0;
+    }
+    .toggle.on { background:#22c55e; }
+    .toggle::after {
+      content:''; position:absolute; left:3px; top:3px;
+      width:16px; height:16px; background:#fff; border-radius:50%;
+      transition:transform .25s; box-shadow:0 1px 4px rgba(0,0,0,.2);
+    }
+    .toggle.on::after { transform:translateX(18px); }
+
+    .edit-box { padding:16px; border-top:1px solid var(--gray-100); background:var(--gray-50); }
+
+    .hours-form { background:#fff; border-radius:var(--radius); padding:24px; box-shadow:var(--shadow); max-width:540px; }
+    .hours-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+    @media(max-width:400px){ .hours-grid { grid-template-columns:1fr; } }
+
+    .cfg-card { background:#fff; border-radius:var(--radius); padding:24px; box-shadow:var(--shadow); max-width:420px; }
+
+    /* ===================== TOAST ===================== */
+    .toast {
+      position:fixed; bottom:24px; left:50%;
+      transform:translateX(-50%) translateY(80px);
+      background:var(--gray-900); color:#fff; border-radius:50px;
+      padding:12px 24px; font-weight:600; font-size:.9rem;
+      z-index:999; transition:transform .3s cubic-bezier(.34,1.56,.64,1), opacity .3s;
+      opacity:0; pointer-events:none; white-space:nowrap;
+    }
+    .toast.show { transform:translateX(-50%) translateY(0); opacity:1; }
+    .toast.ok  { background:#16a34a; }
+    .toast.err { background:var(--red); }
+
+    /* ===================== FOOTER ===================== */
+    footer {
+      text-align:center; padding:32px 24px; color:var(--gray-500);
+      font-size:.85rem; border-top:1px solid var(--gray-100);
+    }
+
+    /* ===================== RESPONSIVE ===================== */
+    @media(max-width:420px){
+      .cakes-grid { padding:24px 16px; gap:16px; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); }
+      .navbar { padding:0 14px; }
+      .cart-btn { padding:7px 12px; font-size:.82rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ========== TELA: LOJA ========== -->
+<div id="screen-store">
+  <nav class="navbar">
+    <div class="nav-logo">🎂 Queiroz Bolos <small>Confeitaria Artesanal</small></div>
+    <div class="nav-right">
+      <button class="cart-btn" id="btn-open-cart">
+        🛒 Carrinho <span class="cart-count" id="cart-count" style="display:none">0</span>
+      </button>
+      <button class="admin-nav-btn" onclick="goAdmin()">Admin</button>
+    </div>
+  </nav>
+
+  <div class="hero">
+    <h1>Nossos Bolos Artesanais</h1>
+    <p>Feitos com amor e ingredientes selecionados para adoçar o seu dia</p>
+    <div class="hours-badge">
+      <div class="hours-dot"></div>
+      🕐 <span id="hours-display">08:00 – 18:00 | Fechado: Domingo</span>
+    </div>
+  </div>
+
+  <div id="cakes-grid" class="cakes-grid"></div>
+  <footer>© <span id="year"></span> Queiroz Bolos — Confeitaria Artesanal ❤️</footer>
+</div>
+
+<!-- ========== MODAL: CARRINHO ========== -->
+<div id="modal-cart" class="overlay" style="display:none" onclick="if(event.target===this)closeCart()">
+  <div class="modal">
+    <div class="modal-title">🛒 Seu Carrinho</div>
+    <div id="cart-items"></div>
+    <div id="cart-footer" style="display:none">
+      <div class="cart-total"><span>Total</span><span id="cart-total-val"></span></div>
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <button class="btn btn-primary btn-lg btn-full" onclick="goCheckout()">Continuar Pedido →</button>
+        <button class="btn btn-ghost btn-full" onclick="closeCart()">← Continuar Comprando</button>
+      </div>
+    </div>
+    <div id="cart-empty" style="text-align:center;padding:32px 0;color:var(--gray-500)">
+      <div style="font-size:2.5rem;margin-bottom:12px">🛒</div><div>Carrinho vazio</div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== MODAL: CHECKOUT ========== -->
+<div id="modal-checkout" class="overlay" style="display:none" onclick="if(event.target===this)closeCheckout()">
+  <div class="modal">
+    <div id="checkout-form-wrap">
+      <div class="modal-title">📋 Finalizar Pedido</div>
+      <div class="summary-box">
+        <div class="stt">📦 Resumo do Pedido</div>
+        <div id="checkout-summary"></div>
+        <div class="summary-total"><span>Total</span><span id="checkout-total"></span></div>
+      </div>
+      <div class="form-group">
+        <label>Seu Nome *</label>
+        <input class="inp" id="co-name" placeholder="Como quer ser chamado?" />
+      </div>
+      <div class="form-group">
+        <label>Telefone / WhatsApp *</label>
+        <input class="inp" id="co-phone" type="tel" placeholder="(00) 00000-0000" />
+      </div>
+      <div class="form-group">
+        <label>Forma de Pagamento *</label>
+        <div class="payment-grid">
+          <button class="pay-opt" onclick="selectPay(this,'Pix')"><span class="pay-ico">💠</span>Pix</button>
+          <button class="pay-opt" onclick="selectPay(this,'Dinheiro')"><span class="pay-ico">💵</span>Dinheiro</button>
+          <button class="pay-opt" onclick="selectPay(this,'Débito')"><span class="pay-ico">💳</span>Débito</button>
+          <button class="pay-opt" onclick="selectPay(this,'Crédito')"><span class="pay-ico">💳</span>Crédito</button>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Observação (opcional)</label>
+        <textarea class="inp" id="co-msg" rows="3" placeholder="Alguma mensagem especial? Ex: sem açúcar, data de entrega..." style="resize:vertical"></textarea>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px;margin-top:4px">
+        <button class="btn btn-primary btn-full btn-lg" onclick="sendOrder()">📲 Efetuar Compra via WhatsApp</button>
+        <button class="btn btn-ghost btn-full" onclick="closeCheckout()">← Voltar ao Carrinho</button>
+      </div>
+    </div>
+    <div id="checkout-success" class="success" style="display:none">
+      <div class="s-ico">🎉</div>
+      <h2>Pedido Enviado!</h2>
+      <p>Seu pedido foi encaminhado para o nosso WhatsApp.<br>Em breve entraremos em contato!</p>
+      <button class="btn btn-primary btn-lg" onclick="resetAfterOrder()">Fazer Novo Pedido</button>
+    </div>
+  </div>
+</div>
+
+<!-- ========== TELA: LOGIN ADMIN ========== -->
+<div id="screen-login" style="display:none">
+  <div class="login-screen">
+    <div class="login-card">
+      <div class="login-logo">🎂 Queiroz Bolos</div>
+      <div class="login-sub">Painel Administrativo</div>
+      <div class="login-err" id="login-err" style="display:none"></div>
+      <div class="form-group" style="text-align:left">
+        <label>Senha do Administrador</label>
+        <input class="inp" id="login-pass" type="password" placeholder="Digite a senha"
+               onkeydown="if(event.key==='Enter')doLogin()" />
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px;margin-top:4px">
+        <button class="btn btn-primary btn-full" onclick="doLogin()">Entrar</button>
+        <button class="btn btn-ghost btn-full" onclick="showScreen('store')">← Voltar à Loja</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== TELA: ADMIN PAINEL ========== -->
+<div id="screen-admin" style="display:none">
+  <div class="admin-wrap">
+    <div class="admin-hdr">
+      <h1>🎂 Painel Admin — Queiroz Bolos</h1>
+      <button class="admin-nav-btn" onclick="doLogout()">Sair</button>
+    </div>
+    <div class="admin-tabs">
+      <button class="tab active" id="tab-cakes"    onclick="setTab('cakes')">🎂 Bolos</button>
+      <button class="tab"        id="tab-hours"    onclick="setTab('hours')">🕐 Horários</button>
+      <button class="tab"        id="tab-settings" onclick="setTab('settings')">⚙️ Configurações</button>
+    </div>
+    <div class="admin-body">
+
+      <!-- TAB: BOLOS -->
+      <div id="panel-cakes">
+        <div class="form-box">
+          <div class="sec-title">➕ Adicionar Novo Bolo</div>
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Nome do Bolo *</label>
+              <input class="inp" id="new-name" placeholder="Ex: Bolo de Chocolate" />
+            </div>
+            <div class="form-group">
+              <label>Preço (R$) *</label>
+              <input class="inp" id="new-price" type="number" step="0.01" placeholder="Ex: 95.00" />
+            </div>
+            <div class="form-group span2">
+              <label>URL da Imagem</label>
+              <input class="inp" id="new-img" placeholder="https://..." oninput="previewImg()" />
+              <div id="new-img-prev" class="no-prev">Prévia da imagem aparecerá aqui</div>
+            </div>
+            <div class="form-group span2">
+              <label>Descrição</label>
+              <input class="inp" id="new-desc" placeholder="Ex: Recheio especial com chocolate belga" />
+            </div>
+          </div>
+          <button class="btn btn-primary" style="margin-top:6px" onclick="addCake()">➕ Adicionar Bolo</button>
+        </div>
+        <div class="sec-title" id="admin-cake-count">📋 Bolos Cadastrados</div>
+        <div class="cakes-list" id="admin-cake-list"></div>
+      </div>
+
+      <!-- TAB: HORÁRIOS -->
+      <div id="panel-hours" style="display:none">
+        <div class="sec-title">🕐 Horário de Atendimento</div>
+        <div class="hours-form">
+          <div class="hours-grid">
+            <div class="form-group">
+              <label>Abertura</label>
+              <input class="inp" id="h-open" type="time" />
+            </div>
+            <div class="form-group">
+              <label>Fechamento</label>
+              <input class="inp" id="h-close" type="time" />
+            </div>
+          </div>
+          <div class="form-group" style="margin-top:8px">
+            <label>Dias Fechados</label>
+            <input class="inp" id="h-closed" placeholder="Ex: Domingo" />
+          </div>
+          <div class="form-group" style="margin-top:8px">
+            <label>Mensagem Personalizada (opcional)</label>
+            <input class="inp" id="h-msg" placeholder="Ex: Feriado — fechado hoje" />
+          </div>
+          <button class="btn btn-primary" style="margin-top:16px" onclick="saveHours()">💾 Salvar Horários</button>
+        </div>
+      </div>
+
+      <!-- TAB: CONFIGURAÇÕES -->
+      <div id="panel-settings" style="display:none">
+        <div class="sec-title">⚙️ Alterar Senha do Admin</div>
+        <div class="cfg-card">
+          <div class="form-group">
+            <label>Nova Senha</label>
+            <input class="inp" id="cfg-p1" type="password" placeholder="Mínimo 4 caracteres" />
+          </div>
+          <div class="form-group">
+            <label>Confirmar Nova Senha</label>
+            <input class="inp" id="cfg-p2" type="password" placeholder="Repita a nova senha" />
+          </div>
+          <button class="btn btn-primary" style="margin-top:8px" onclick="changePass()">🔒 Alterar Senha</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ========== TOAST ========== -->
+<div class="toast" id="toast"></div>
+
+<script>
+  // ==============================================================
+  // ⚙️ CONFIGURAÇÃO — coloque seu número de WhatsApp abaixo
+  // ==============================================================
+  const WHATSAPP = "5511999999999"; // ex: 5521912345678
+
+  // ==============================================================
+  // DADOS PADRÃO
+  // ==============================================================
+  const DEFAULT_CAKES = [
+    { id:"1", name:"Bolo de Chocolate", price:85, image:"https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=400&h=300&fit=crop", visible:true, desc:"Massa fofinha com cobertura de ganache" },
+    { id:"2", name:"Bolo de Morango",   price:95, image:"https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?w=400&h=300&fit=crop", visible:true, desc:"Recheio de morango com chantilly" },
+    { id:"3", name:"Bolo de Cenoura",   price:70, image:"https://images.unsplash.com/photo-1621303837174-89787a7d4729?w=400&h=300&fit=crop", visible:true, desc:"Tradicional com cobertura de brigadeiro" },
+    { id:"4", name:"Bolo Red Velvet",   price:110,image:"https://images.unsplash.com/photo-1586788680434-30d324b2d46f?w=400&h=300&fit=crop", visible:true, desc:"Massa aveludada com cream cheese" },
+  ];
+  const DEFAULT_HOURS = { open:"08:00", close:"18:00", closed:"Domingo", msg:"" };
+  const DEFAULT_PASS  = "adm123";
+
+  // ==============================================================
+  // ESTADO GLOBAL
+  // ==============================================================
+  let cakes   = load("qb_cakes", DEFAULT_CAKES);
+  let hours   = load("qb_hours", DEFAULT_HOURS);
+  let pass    = load("qb_pass",  DEFAULT_PASS);
+  let cart    = [];      // { cake, qty }
+  let qty     = {};      // { cakeId: number }
+  let selPay  = "";
+  let editId  = null;
+  let toastTm = null;
+
+  // ==============================================================
+  // PERSISTÊNCIA
+  // ==============================================================
+  function load(k, def) {
+    try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : def; }
+    catch { return def; }
+  }
+  function save(k, v) { localStorage.setItem(k, JSON.stringify(v)); }
+
+  // ==============================================================
+  // UTILITÁRIOS
+  // ==============================================================
+  function fmt(n) { return Number(n).toLocaleString("pt-BR",{style:"currency",currency:"BRL"}); }
+  function uid()  { return Math.random().toString(36).slice(2)+Date.now().toString(36); }
+
+  function toast(msg, type="ok") {
+    const el = document.getElementById("toast");
+    el.textContent = (type==="ok" ? "✅ " : "⚠️ ") + msg;
+    el.className = "toast show " + type;
+    if (toastTm) clearTimeout(toastTm);
+    toastTm = setTimeout(() => el.classList.remove("show"), 2800);
+  }
+
+  // ==============================================================
+  // NAVEGAÇÃO
+  // ==============================================================
+  function showScreen(name) {
+    ["store","login","admin"].forEach(s =>
+      document.getElementById("screen-"+s).style.display = s===name ? "" : "none"
+    );
+  }
+
+  function goAdmin() {
+    document.getElementById("login-err").style.display = "none";
+    document.getElementById("login-pass").value = "";
+    showScreen("login");
+    setTimeout(()=>document.getElementById("login-pass").focus(), 100);
+  }
+
+  function doLogin() {
+    const v = document.getElementById("login-pass").value;
+    if (v === pass) {
+      showScreen("admin");
+      renderAdminCakes();
+      fillHoursForm();
+    } else {
+      const el = document.getElementById("login-err");
+      el.textContent = "Senha incorreta. Tente novamente.";
+      el.style.display = "";
+    }
+  }
+
+  function doLogout() { showScreen("store"); }
+
+  // ==============================================================
+  // LOJA — RENDERIZAR BOLOS
+  // ==============================================================
+  function renderStore() {
+    document.getElementById("year").textContent = new Date().getFullYear();
+    const visible = cakes.filter(c=>c.visible);
+    const grid = document.getElementById("cakes-grid");
+
+    // Horários
+    const h = hours;
+    document.getElementById("hours-display").textContent =
+      h.msg || `${h.open} – ${h.close} | Fechado: ${h.closed}`;
+
+    if (!visible.length) {
+      grid.innerHTML = `<div class="empty" style="grid-column:1/-1">
+        <div class="ico">🎂</div>
+        <h3>Nenhum bolo disponível no momento</h3>
+        <p style="margin-top:8px;color:var(--gray-500);font-size:.9rem">Volte em breve!</p>
+      </div>`;
+      return;
+    }
+
+    grid.innerHTML = visible.map(c => `
+      <div class="card">
+        <div style="overflow:hidden">
+          ${c.image
+            ? `<img class="cake-img" src="${escHtml(c.image)}" alt="${escHtml(c.name)}" onerror="this.style.display='none'">`
+            : `<div class="cake-img" style="background:var(--red-pale);display:flex;align-items:center;justify-content:center;font-size:3rem">🎂</div>`}
+        </div>
+        <div class="cake-body">
+          <div class="cake-name">${escHtml(c.name)}</div>
+          ${c.desc ? `<div class="cake-desc">${escHtml(c.desc)}</div>` : ""}
+          <div class="cake-footer">
+            <div class="cake-price">${fmt(c.price)}</div>
+            <div class="qty-wrap">
+              <button class="qty-btn" onclick="chgQty('${c.id}',-1)">−</button>
+              <span class="qty-val" id="qty-${c.id}">${qty[c.id]||1}</span>
+              <button class="qty-btn" onclick="chgQty('${c.id}',1)">+</button>
+            </div>
+          </div>
+          <button class="btn btn-primary btn-full add-btn" onclick="addToCart('${c.id}')">
+            🛒 Adicionar ao Carrinho
+          </button>
+        </div>
+      </div>`).join("");
+  }
+
+  function chgQty(id, delta) {
+    qty[id] = Math.max(1, (qty[id]||1) + delta);
+    const el = document.getElementById("qty-"+id);
+    if (el) el.textContent = qty[id];
+  }
+
+  // ==============================================================
+  // CARRINHO
+  // ==============================================================
+  function addToCart(id) {
+    const cake = cakes.find(c=>c.id===id);
+    if (!cake) return;
+    const q = qty[id]||1;
+    const found = cart.find(i=>i.cake.id===id);
+    if (found) found.qty += q;
+    else cart.push({ cake, qty: q });
+    updateCartBadge();
+    toast(`${cake.name} adicionado ao carrinho!`);
+  }
+
+  function updateCartBadge() {
+    const total = cart.reduce((s,i)=>s+i.qty,0);
+    const el = document.getElementById("cart-count");
+    el.textContent = total;
+    el.style.display = total > 0 ? "" : "none";
+  }
+
+  function openCart() {
+    renderCart();
+    document.getElementById("modal-cart").style.display = "";
+  }
+
+  function closeCart() { document.getElementById("modal-cart").style.display = "none"; }
+
+  function renderCart() {
+    const items = document.getElementById("cart-items");
+    const footer = document.getElementById("cart-footer");
+    const empty  = document.getElementById("cart-empty");
+
+    if (!cart.length) {
+      items.innerHTML = ""; footer.style.display = "none"; empty.style.display = "";
+      return;
+    }
+    empty.style.display = "none"; footer.style.display = "";
+    items.innerHTML = cart.map(i => `
+      <div class="cart-item">
+        ${i.cake.image
+          ? `<img class="ci-img" src="${escHtml(i.cake.image)}" alt="${escHtml(i.cake.name)}">`
+          : `<div class="ci-img" style="background:var(--red-pale);display:flex;align-items:center;justify-content:center;font-size:1.6rem;border-radius:10px">🎂</div>`}
+        <div class="ci-info">
+          <div class="ci-name">${escHtml(i.cake.name)}</div>
+          <div class="ci-price">${i.qty}x ${fmt(i.cake.price)}</div>
+        </div>
+        <button class="ci-rm" onclick="removeFromCart('${i.cake.id}')">✕</button>
+      </div>`).join("");
+
+    const total = cart.reduce((s,i)=>s+i.cake.price*i.qty,0);
+    document.getElementById("cart-total-val").textContent = fmt(total);
+  }
+
+  function removeFromCart(id) {
+    cart = cart.filter(i=>i.cake.id!==id);
+    updateCartBadge();
+    renderCart();
+  }
+
+  // ==============================================================
+  // CHECKOUT
+  // ==============================================================
+  function goCheckout() {
+    closeCart();
+    selPay = "";
+    document.querySelectorAll(".pay-opt").forEach(b=>b.classList.remove("sel"));
+    document.getElementById("co-name").value  = "";
+    document.getElementById("co-phone").value = "";
+    document.getElementById("co-msg").value   = "";
+    document.getElementById("checkout-form-wrap").style.display = "";
+    document.getElementById("checkout-success").style.display   = "none";
+    renderCheckoutSummary();
+    document.getElementById("modal-checkout").style.display = "";
+  }
+
+  function closeCheckout() { document.getElementById("modal-checkout").style.display = "none"; }
+
+  function renderCheckoutSummary() {
+    const total = cart.reduce((s,i)=>s+i.cake.price*i.qty,0);
+    document.getElementById("checkout-summary").innerHTML =
+      cart.map(i=>`<div class="summary-row"><span>${escHtml(i.cake.name)} x${i.qty}</span><span style="font-weight:600">${fmt(i.cake.price*i.qty)}</span></div>`).join("");
+    document.getElementById("checkout-total").textContent = fmt(total);
+  }
+
+  function selectPay(el, val) {
+    document.querySelectorAll(".pay-opt").forEach(b=>b.classList.remove("sel"));
+    el.classList.add("sel");
+    selPay = val;
+  }
+
+  function sendOrder() {
+    const name  = document.getElementById("co-name").value.trim();
+    const phone = document.getElementById("co-phone").value.trim();
+    const msg   = document.getElementById("co-msg").value.trim();
+
+    if (!name)   { toast("Por favor, informe seu nome.", "err"); return; }
+    if (!phone)  { toast("Por favor, informe seu telefone.", "err"); return; }
+    if (!selPay) { toast("Escolha a forma de pagamento.", "err"); return; }
+
+    const total = cart.reduce((s,i)=>s+i.cake.price*i.qty,0);
+    const items = cart.map(i=>`• ${i.cake.name} x${i.qty} — ${fmt(i.cake.price*i.qty)}`).join("\n");
+    const text  = [
+      "🎂 *Novo Pedido — Queiroz Bolos*", "",
+      `👤 *Nome:* ${name}`,
+      `📱 *Telefone:* ${phone}`,
+      `💳 *Pagamento:* ${selPay}`, "",
+      "*Itens do Pedido:*", items, "",
+      `💰 *Total: ${fmt(total)}*`,
+      ...(msg ? ["", `💬 *Observação:* ${msg}`] : []),
+    ].join("\n");
+
+    window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`, "_blank");
+
+    cart = [];
+    updateCartBadge();
+    document.getElementById("checkout-form-wrap").style.display = "none";
+    document.getElementById("checkout-success").style.display   = "";
+  }
+
+  function resetAfterOrder() {
+    closeCheckout();
+    renderStore();
+  }
+
+  // ==============================================================
+  // ADMIN — ABAS
+  // ==============================================================
+  function setTab(name) {
+    ["cakes","hours","settings"].forEach(t=>{
+      document.getElementById("tab-"+t).classList.toggle("active", t===name);
+      document.getElementById("panel-"+t).style.display = t===name ? "" : "none";
+    });
+    if (name==="hours") fillHoursForm();
+  }
+
+  // ==============================================================
+  // ADMIN — BOLOS
+  // ==============================================================
+  function renderAdminCakes() {
+    const vis = cakes.filter(c=>c.visible).length;
+    document.getElementById("admin-cake-count").textContent =
+      `📋 Bolos Cadastrados (${cakes.length} total / ${vis} visíveis)`;
+
+    document.getElementById("admin-cake-list").innerHTML = cakes.map(c=>`
+      <div class="a-card" id="acard-${c.id}">
+        <div class="a-inner">
+          ${c.image
+            ? `<img class="a-img" src="${escHtml(c.image)}" alt="" onerror="this.style.display='none'">`
+            : `<div class="a-img" style="background:var(--gray-100);display:flex;align-items:center;justify-content:center;font-size:2rem">🎂</div>`}
+          <div class="a-body">
+            <div class="a-top">
+              <div>
+                <div class="a-name">${escHtml(c.name)}</div>
+                <div style="font-size:.78rem;color:var(--gray-500);margin-top:2px">${escHtml(c.desc||"")}</div>
+              </div>
+              <div class="a-price">${fmt(c.price)}</div>
+            </div>
+            <div class="a-acts">
+              <div class="toggle-wrap">
+                <div class="toggle${c.visible?" on":""}" onclick="toggleVis('${c.id}')"></div>
+                <span style="color:${c.visible?"#16a34a":"var(--gray-500)"}" id="vis-lbl-${c.id}">
+                  ${c.visible?"Visível":"Oculto"}
+                </span>
+              </div>
+              <button class="btn btn-outline btn-sm" onclick="toggleEdit('${c.id}')">✏️ Editar</button>
+              <button class="btn btn-danger btn-sm" onclick="deleteCake('${c.id}')">🗑️ Remover</button>
+            </div>
+          </div>
+        </div>
+        <div class="edit-box" id="edit-${c.id}" style="display:none">
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Nome</label>
+              <input class="inp" id="e-name-${c.id}" value="${escAttr(c.name)}" />
+            </div>
+            <div class="form-group">
+              <label>Preço</label>
+              <input class="inp" id="e-price-${c.id}" type="number" step="0.01" value="${c.price}" />
+            </div>
+            <div class="form-group span2">
+              <label>URL Imagem</label>
+              <input class="inp" id="e-img-${c.id}" value="${escAttr(c.image||"")}" />
+            </div>
+            <div class="form-group span2">
+              <label>Descrição</label>
+              <input class="inp" id="e-desc-${c.id}" value="${escAttr(c.desc||"")}" />
+            </div>
+          </div>
+          <button class="btn btn-primary btn-sm" onclick="saveEdit('${c.id}')">💾 Salvar</button>
+        </div>
+      </div>`).join("");
+  }
+
+  function previewImg() {
+    const url = document.getElementById("new-img").value.trim();
+    const prev = document.getElementById("new-img-prev");
+    if (url) {
+      prev.outerHTML = `<img id="new-img-prev" class="img-prev" src="${escAttr(url)}" onerror="this.outerHTML='<div class=\\'no-prev\\' id=\\'new-img-prev\\'>URL inválida</div>'" />`;
+    } else {
+      const el = document.getElementById("new-img-prev");
+      if (el && el.tagName==="IMG") el.outerHTML = `<div class="no-prev" id="new-img-prev">Prévia da imagem aparecerá aqui</div>`;
+    }
+  }
+
+  function addCake() {
+    const name  = document.getElementById("new-name").value.trim();
+    const price = parseFloat(document.getElementById("new-price").value);
+    const image = document.getElementById("new-img").value.trim();
+    const desc  = document.getElementById("new-desc").value.trim();
+
+    if (!name)        { toast("Informe o nome do bolo.", "err"); return; }
+    if (isNaN(price)) { toast("Informe um preço válido.", "err"); return; }
+
+    cakes.push({ id:uid(), name, price, image, desc, visible:true });
+    save("qb_cakes", cakes);
+    document.getElementById("new-name").value  = "";
+    document.getElementById("new-price").value = "";
+    document.getElementById("new-img").value   = "";
+    document.getElementById("new-desc").value  = "";
+    const prev = document.getElementById("new-img-prev");
+    if (prev) prev.outerHTML = `<div class="no-prev" id="new-img-prev">Prévia da imagem aparecerá aqui</div>`;
+    renderAdminCakes();
+    renderStore();
+    toast("Bolo adicionado com sucesso!");
+  }
+
+  function deleteCake(id) {
+    cakes = cakes.filter(c=>c.id!==id);
+    cart  = cart.filter(i=>i.cake.id!==id);
+    save("qb_cakes", cakes);
+    updateCartBadge();
+    renderAdminCakes();
+    renderStore();
+    toast("Bolo removido.");
+  }
+
+  function toggleVis(id) {
+    const c = cakes.find(c=>c.id===id);
+    if (!c) return;
+    c.visible = !c.visible;
+    save("qb_cakes", cakes);
+    renderAdminCakes();
+    renderStore();
+  }
+
+  function toggleEdit(id) {
+    const box = document.getElementById("edit-"+id);
+    box.style.display = box.style.display==="none" ? "" : "none";
+  }
+
+  function saveEdit(id) {
+    const c = cakes.find(c=>c.id===id);
+    if (!c) return;
+    c.name  = document.getElementById("e-name-"+id).value.trim()  || c.name;
+    c.price = parseFloat(document.getElementById("e-price-"+id).value) || c.price;
+    c.image = document.getElementById("e-img-"+id).value.trim();
+    c.desc  = document.getElementById("e-desc-"+id).value.trim();
+    save("qb_cakes", cakes);
+    renderAdminCakes();
+    renderStore();
+    toast("Bolo atualizado!");
+  }
+
+  // ==============================================================
+  // ADMIN — HORÁRIOS
+  // ==============================================================
+  function fillHoursForm() {
+    document.getElementById("h-open").value   = hours.open;
+    document.getElementById("h-close").value  = hours.close;
+    document.getElementById("h-closed").value = hours.closed;
+    document.getElementById("h-msg").value    = hours.msg;
+  }
+
+  function saveHours() {
+    hours = {
+      open:   document.getElementById("h-open").value,
+      close:  document.getElementById("h-close").value,
+      closed: document.getElementById("h-closed").value.trim(),
+      msg:    document.getElementById("h-msg").value.trim(),
+    };
+    save("qb_hours", hours);
+    renderStore();
+    toast("Horários salvos!");
+  }
+
+  // ==============================================================
+  // ADMIN — SENHA
+  // ==============================================================
+  function changePass() {
+    const p1 = document.getElementById("cfg-p1").value;
+    const p2 = document.getElementById("cfg-p2").value;
+    if (p1.length < 4) { toast("Senha deve ter pelo menos 4 caracteres.", "err"); return; }
+    if (p1 !== p2)     { toast("As senhas não coincidem.", "err"); return; }
+    pass = p1;
+    save("qb_pass", pass);
+    document.getElementById("cfg-p1").value = "";
+    document.getElementById("cfg-p2").value = "";
+    toast("Senha alterada com sucesso!");
+  }
+
+  // ==============================================================
+  // SEGURANÇA — ESCAPE HTML
+  // ==============================================================
+  function escHtml(s) {
+    return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+  }
+  function escAttr(s) {
+    return String(s).replace(/"/g,"&quot;").replace(/'/g,"&#x27;");
+  }
+
+  // ==============================================================
+  // INICIALIZAÇÃO
+  // ==============================================================
+  document.getElementById("btn-open-cart").addEventListener("click", openCart);
+  renderStore();
+</script>
+</body>
+</html>
